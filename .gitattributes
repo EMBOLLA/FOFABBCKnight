@@ -1,0 +1,32 @@
+* text=auto eol=lf
+
+# Unity : fichiers YAML, à garder en texte
+apps/unity/**/*.unity text eol=lf
+apps/unity/**/*.prefab text eol=lf
+apps/unity/**/*.asset text eol=lf
+apps/unity/**/*.mat text eol=lf
+apps/unity/**/*.meta text eol=lf
+apps/unity/**/*.anim text eol=lf
+apps/unity/**/*.controller text eol=lf
+
+# Unity : assets binaires, stockés avec Git LFS
+apps/unity/**/*.png filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.psd filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.tga filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.tif filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.tiff filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.exr filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.hdr filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.blend filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.obj filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.glb filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.wav filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.otf filter=lfs diff=lfs merge=lfs -text
+apps/unity/**/*.dll filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Tests du serveur
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lancer les tests plunit
+        run: >-
+          docker run --rm -v "$PWD:/app:ro" -w /app
+          swipl:10.1.20 swipl apps/server/tests/run.pl

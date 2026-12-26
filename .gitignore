@@ -1,0 +1,34 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Serveur : propositions reçues
+/apps/server/var/
+
+# Web
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Unity
+/apps/unity/[Ll]ibrary/
+/apps/unity/[Tt]emp/
+/apps/unity/[Oo]bj/
+/apps/unity/[Bb]uild/
+/apps/unity/[Bb]uilds/
+/apps/unity/[Ll]ogs/
+/apps/unity/[Uu]ser[Ss]ettings/
+/apps/unity/[Mm]emoryCaptures/
+/apps/unity/[Rr]ecordings/
+/apps/unity/*.csproj
+/apps/unity/*.sln
+/apps/unity/*.slnx
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+.vscode/

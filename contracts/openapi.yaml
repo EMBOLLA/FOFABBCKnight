@@ -1,0 +1,287 @@
+openapi: 3.1.0
+info:
+  title: API Keyshanator
+  version: 1.0.0
+  description: >-
+    Contrat commun aux clients web, Unity et Unreal. Chaque opération de jeu
+    renvoie l'état complet de la partie ; le champ status indique quoi afficher.
+servers:
+  - url: http://localhost:8080/api/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Vérifier que le serveur répond
+      responses:
+        "200":
+          description: Serveur prêt
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+  /games:
+    post:
+      operationId: createGame
+      summary: Démarrer une partie
+      responses:
+        "201":
+          description: Partie créée
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameState"
+        "503":
+          description: Nombre maximal de parties simultanées atteint
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /games/{gameId}:
+    parameters:
+      - $ref: "#/components/parameters/GameId"
+    get:
+      operationId: getGame
+      summary: Relire l'état d'une partie
+      responses:
+        "200":
+          $ref: "#/components/responses/GameState"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /games/{gameId}/answers:
+    parameters:
+      - $ref: "#/components/parameters/GameId"
+    post:
+      operationId: submitAnswer
+      summary: Répondre à la question courante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [questionId, answer]
+              properties:
+                questionId:
+                  type: string
+                  description: Doit être la question courante, sinon 409
+                answer:
+                  $ref: "#/components/schemas/Answer"
+      responses:
+        "200":
+          $ref: "#/components/responses/GameState"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /games/{gameId}/guesses:
+    parameters:
+      - $ref: "#/components/parameters/GameId"
+    post:
+      operationId: resolveGuess
+      summary: Confirmer ou refuser le personnage proposé
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [characterId, correct]
+              properties:
+                characterId:
+                  type: string
+                  description: Doit être le personnage proposé, sinon 409
+                correct:
+                  type: boolean
+      responses:
+        "200":
+          $ref: "#/components/responses/GameState"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /proposals:
+    post:
+      operationId: createProposal
+      summary: Proposer le personnage que le jeu n'a pas trouvé
+      description: >-
+        Accepté une seule fois par partie, et uniquement si elle est perdue.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposalInput"
+      responses:
+        "201":
+          description: Proposition en attente de validation
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [proposalId, status]
+                properties:
+                  proposalId:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    const: pending
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+components:
+  parameters:
+    GameId:
+      name: gameId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    GameState:
+      description: État à jour de la partie
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GameState"
+    BadRequest:
+      description: Corps de requête invalide
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Partie inconnue ou expirée
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Action incompatible avec l'état courant de la partie
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Answer:
+      type: string
+      enum: ["yes", "probably", "unknown", "probably_not", "no"]
+    GameState:
+      oneOf:
+        - $ref: "#/components/schemas/AskingState"
+        - $ref: "#/components/schemas/GuessingState"
+        - $ref: "#/components/schemas/WonState"
+        - $ref: "#/components/schemas/LostState"
+      discriminator:
+        propertyName: status
+        mapping:
+          asking: "#/components/schemas/AskingState"
+          guessing: "#/components/schemas/GuessingState"
+          won: "#/components/schemas/WonState"
+          lost: "#/components/schemas/LostState"
+    AskingState:
+      type: object
+      additionalProperties: false
+      required: [gameId, status, questionsAsked, maxQuestions, question, guess]
+      properties:
+        gameId: { type: string, format: uuid }
+        status: { type: string, const: asking }
+        questionsAsked: { $ref: "#/components/schemas/QuestionsAsked" }
+        maxQuestions: { type: integer, minimum: 1 }
+        question: { $ref: "#/components/schemas/Question" }
+        guess: { type: "null" }
+    GuessingState:
+      type: object
+      additionalProperties: false
+      required: [gameId, status, questionsAsked, maxQuestions, question, guess]
+      properties:
+        gameId: { type: string, format: uuid }
+        status: { type: string, const: guessing }
+        questionsAsked: { $ref: "#/components/schemas/QuestionsAsked" }
+        maxQuestions: { type: integer, minimum: 1 }
+        question: { type: "null" }
+        guess: { $ref: "#/components/schemas/Guess" }
+    WonState:
+      type: object
+      additionalProperties: false
+      required: [gameId, status, questionsAsked, maxQuestions, question, guess]
+      properties:
+        gameId: { type: string, format: uuid }
+        status: { type: string, const: won }
+        questionsAsked: { $ref: "#/components/schemas/QuestionsAsked" }
+        maxQuestions: { type: integer, minimum: 1 }
+        question: { type: "null" }
+        guess: { $ref: "#/components/schemas/Guess" }
+    LostState:
+      type: object
+      additionalProperties: false
+      required: [gameId, status, questionsAsked, maxQuestions, question, guess]
+      properties:
+        gameId: { type: string, format: uuid }
+        status: { type: string, const: lost }
+        questionsAsked: { $ref: "#/components/schemas/QuestionsAsked" }
+        maxQuestions: { type: integer, minimum: 1 }
+        question: { type: "null" }
+        guess: { type: "null" }
+    QuestionsAsked:
+      type: integer
+      minimum: 0
+      description: Nombre de questions auxquelles le joueur a répondu
+    Question:
+      type: object
+      additionalProperties: false
+      required: [id, text]
+      properties:
+        id: { type: string }
+        text: { type: string }
+    Guess:
+      type: object
+      additionalProperties: false
+      required: [characterId, name, confidence]
+      properties:
+        characterId: { type: string }
+        name: { type: string }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+    ProposalInput:
+      type: object
+      additionalProperties: false
+      required: [gameId, characterName]
+      properties:
+        gameId: { type: string, format: uuid }
+        characterName: { type: string, minLength: 1, maxLength: 80 }
+        question:
+          type: object
+          description: Question qui aurait permis de distinguer ce personnage
+          additionalProperties: false
+          required: [text, answer]
+          properties:
+            text: { type: string, minLength: 5, maxLength: 160 }
+            answer: { $ref: "#/components/schemas/Answer" }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [invalid_request, not_found, conflict, too_many_games]
+        message:
+          type: string
+          description: Message destiné aux développeurs, pas à l'affichage
