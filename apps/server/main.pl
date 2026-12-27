@@ -5,10 +5,12 @@ Le port se règle avec KEYSHANATOR_PORT (8080 par défaut).
 */
 
 :- use_module(src/api).
+:- use_module(src/knowledge).
 
 :- initialization(main, main).
 
 main :-
+    check_knowledge,
     configured_port(Port),
     start_server(Port),
     format("Keyshanator : http://localhost:~d/api/v1/health~n", [Port]),

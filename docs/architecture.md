@@ -10,9 +10,11 @@ Toute l'intelligence du jeu est dans le serveur Prolog. Les clients affichent un
 apps/
   server/
     main.pl            Point d'entrée : configuration et démarrage
+    play.pl            Jeu dans le terminal
     src/
       engine.pl        Calcul probabiliste, sans effet de bord
       knowledge.pl     Accès aux faits et contrôles de cohérence
+      rules.pl         Règles d'une partie, sans effet de bord
       games.pl         Parties en cours, verrous, expiration
       proposals.pl     Propositions persistées
       api.pl           Routes, validation des entrées, JSON
@@ -36,14 +38,19 @@ docs/
 flowchart TD
     api --> games
     api --> proposals
-    games --> engine
-    games --> knowledge
+    games --> rules
+    play --> rules
+    play --> knowledge
+    rules --> engine
+    rules --> knowledge
     proposals --> knowledge
     moderation --> proposals
     moderation --> knowledge
 ```
 
-`engine.pl` ne dépend d'aucun autre module : il reçoit les traits et la distribution courante en arguments et renvoie la nouvelle distribution. Il se teste donc sans serveur HTTP ni base réelle.
+`engine.pl` ne dépend d'aucun autre module : il reçoit en arguments la distribution courante et un prédicat qui donne les traits, puis renvoie la nouvelle distribution. Il se teste donc sans serveur HTTP ni base réelle.
+
+`rules.pl` porte les règles : statuts, seuils et fin de partie. Une partie y est un terme immuable, et chaque action en renvoie une nouvelle. Le terminal et l'API partagent ce module ; `games.pl` n'ajoutera que le stockage, les verrous et l'expiration.
 
 ## Cycle d'une partie
 

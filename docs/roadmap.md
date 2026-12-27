@@ -1,6 +1,6 @@
 # Feuille de route
 
-Chaque jalon se termine par quelque chose de démontrable.
+Chaque jalon se termine par quelque chose de démontrable. Le jalon 1 est terminé ; le suivant est le jalon 2.
 
 | Jalon | Contenu | Terminé quand |
 |---|---|---|
@@ -23,7 +23,7 @@ Le découpage suit les modules, pour limiter les conflits.
 
 | Lot | Dossiers | Dépend de |
 |---|---|---|
-| Moteur | `engine.pl`, tests, simulation | Rien |
+| Moteur | `engine.pl`, `rules.pl`, tests, simulation | Rien |
 | Serveur | `api.pl`, `games.pl`, `proposals.pl` | Contrat, moteur |
 | Web | `apps/web` | Contrat |
 | Unity | `apps/unity` | Contrat |

@@ -69,8 +69,9 @@ Coût d'un tour : environ `personnages × questions`. À mesurer dès que la bas
 | Seuil de confiance | 0,80 |
 | Questions maximum | 25 |
 | Propositions maximum | 3 |
+| Gain minimal d'une question | 0,02 bit |
 
-Le moteur propose le personnage le plus probable dès que le seuil est atteint, ou quand il n'a plus de question à poser. Si le joueur refuse, ce personnage est retiré, la distribution est renormalisée et la partie continue. Elle est perdue après trois refus, ou s'il ne reste aucun candidat.
+Le moteur propose le personnage le plus probable dès que le seuil est atteint, ou quand il n'a plus de question utile à poser. Le gain minimal évite les questions absurdes : sans lui, départager César et Napoléon passait par « est-il lié au football ? ». Si le joueur refuse, ce personnage est retiré, la distribution est renormalisée et la partie continue. Elle est perdue après trois refus, ou s'il ne reste aucun candidat.
 
 Ces valeurs sont des points de départ, à régler par simulation.
 
@@ -111,3 +112,13 @@ Avec « oui », le seuil de 0,80 est dépassé et le moteur propose Zidane. Avec
 **Unitaires (plunit).** La distribution somme toujours à 1 ; « je ne sais pas » ne la change pas ; aucune question n'est posée deux fois ; l'exemple ci-dessus est reproduit.
 
 **Simulation.** Un joueur simulé répond pour chaque personnage de la base, d'abord sans erreur, puis avec 10 % de réponses inversées. On mesure le taux de victoire et le nombre moyen de questions. C'est aussi une source de graphiques pour le rapport.
+
+Premières mesures, avec 20 personnages et 26 questions :
+
+| Réponses inversées | Parties | Victoires | Trouvé au premier essai | Questions en moyenne |
+|---|---|---|---|---|
+| 0 % | 20 | 100 % | 100 % | 5,6 |
+| 10 % | 1 000 | 97,5 % | 74,9 % | 8,1 |
+| 20 % | 1 000 | 81,0 % | 44,9 % | 11,3 |
+
+Ces chiffres sont optimistes : le joueur simulé répond d'après la base elle-même. De vrais joueurs seront en désaccord avec certains traits. Avec trois essais sur 20 personnages, le hasard seul gagne déjà 15 % des parties. Le script de simulation sera ajouté au dépôt au jalon 6.
