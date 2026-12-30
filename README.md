@@ -4,7 +4,7 @@ Jeu de devinettes inspiré d'Akinator : le joueur pense à un personnage, réel 
 
 Le moteur est écrit en **SWI-Prolog** et expose une API HTTP/JSON. Tout client capable d'envoyer une requête HTTP peut s'y brancher : web, Unity, et plus tard Unreal.
 
-> **État :** jalon 1 terminé. Le moteur fonctionne et se joue dans le terminal, avec 20 personnages. L'API de jeu et les clients restent à écrire.
+> **État :** jalon 2 terminé. Le jeu se joue dans le terminal ou par l'API HTTP, avec 23 personnages. Les clients et les propositions de joueurs restent à écrire.
 
 ## Vue d'ensemble
 
@@ -66,6 +66,12 @@ Lancer le serveur, sur le port 8080 ou celui de `KEYSHANATOR_PORT` :
 
 ```shell
 swipl apps/server/main.pl
+```
+
+Jouer un premier coup par l'API :
+
+```shell
+curl -X POST http://localhost:8080/api/v1/games
 ```
 
 Lancer les tests :

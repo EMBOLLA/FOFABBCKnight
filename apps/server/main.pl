@@ -1,9 +1,14 @@
 /** <module> Point d'entrée du serveur
 
 Usage : swipl apps/server/main.pl
-Le port se règle avec KEYSHANATOR_PORT (8080 par défaut).
+
+Variables d'environnement :
+  - KEYSHANATOR_PORT : port, 8080 par défaut
+  - KEYSHANATOR_ORIGINS : origines web autorisées, séparées par des virgules,
+    http://localhost:5173 par défaut
 */
 
+:- use_module(library(settings)).
 :- use_module(src/api).
 :- use_module(src/knowledge).
 
@@ -11,6 +16,7 @@ Le port se règle avec KEYSHANATOR_PORT (8080 par défaut).
 
 main :-
     check_knowledge,
+    configure_origins,
     configured_port(Port),
     start_server(Port),
     format("Keyshanator : http://localhost:~d/api/v1/health~n", [Port]),
@@ -27,3 +33,13 @@ configured_port(Port) :-
         halt(1)
     ).
 configured_port(8080).
+
+configure_origins :-
+    getenv('KEYSHANATOR_ORIGINS', Value),
+    !,
+    split_string(Value, ",", " ", Parts),
+    findall(Origin,
+            ( member(Part, Parts), Part \== "", atom_string(Origin, Part) ),
+            Origins),
+    set_setting(api:allowed_origins, Origins).
+configure_origins.

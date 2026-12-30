@@ -42,6 +42,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /games/{gameId}:
     parameters:
       - $ref: "#/components/parameters/GameId"
@@ -53,6 +55,8 @@ paths:
           $ref: "#/components/responses/GameState"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /games/{gameId}/answers:
     parameters:
       - $ref: "#/components/parameters/GameId"
@@ -82,6 +86,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /games/{gameId}/guesses:
     parameters:
       - $ref: "#/components/parameters/GameId"
@@ -111,12 +117,15 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /proposals:
     post:
       operationId: createProposal
       summary: Proposer le personnage que le jeu n'a pas trouvé
       description: >-
-        Accepté une seule fois par partie, et uniquement si elle est perdue.
+        Prévu au jalon 5, pas encore disponible sur le serveur. Accepté une
+        seule fois par partie, et uniquement si elle est perdue.
       requestBody:
         required: true
         content:
@@ -145,6 +154,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
 components:
   parameters:
     GameId:
@@ -175,6 +186,12 @@ components:
             $ref: "#/components/schemas/Error"
     Conflict:
       description: Action incompatible avec l'état courant de la partie
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalError:
+      description: Erreur interne du serveur
       content:
         application/json:
           schema:
@@ -281,7 +298,7 @@ components:
       properties:
         code:
           type: string
-          enum: [invalid_request, not_found, conflict, too_many_games]
+          enum: [invalid_request, not_found, conflict, too_many_games, internal_error]
         message:
           type: string
           description: Message destiné aux développeurs, pas à l'affichage

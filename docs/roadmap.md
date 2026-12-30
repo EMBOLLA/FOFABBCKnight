@@ -1,12 +1,12 @@
 # Feuille de route
 
-Chaque jalon se termine par quelque chose de démontrable. Le jalon 1 est terminé ; le suivant est le jalon 2.
+Chaque jalon se termine par quelque chose de démontrable. Les jalons 0 à 2 sont terminés ; le suivant est le jalon 3.
 
 | Jalon | Contenu | Terminé quand |
 |---|---|---|
 | 0. Socle | Arborescence, `.gitignore`, Git LFS, tests lancés en CI | Un test plunit passe en CI |
 | 1. Moteur | `engine.pl`, `knowledge.pl`, base de 20 personnages | Une partie se joue dans le terminal |
-| 2. API | Routes du contrat, parties, verrous, expiration | Une partie complète se joue par requêtes HTTP |
+| 2. API | Routes de jeu du contrat (sauf `/proposals`, jalon 5), parties, concurrence, expiration | Une partie complète se joue par requêtes HTTP |
 | 3. Web | Écrans accueil, question, proposition, fin | Une partie complète se joue dans le navigateur |
 | 4. Unity | Même parcours, mise en scène du personnage | Une partie complète se joue dans Unity |
 | 5. Propositions | Route, formulaire web, outil de modération | Un personnage proposé devient jouable après validation |

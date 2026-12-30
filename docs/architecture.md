@@ -50,7 +50,7 @@ flowchart TD
 
 `engine.pl` ne dépend d'aucun autre module : il reçoit en arguments la distribution courante et un prédicat qui donne les traits, puis renvoie la nouvelle distribution. Il se teste donc sans serveur HTTP ni base réelle.
 
-`rules.pl` porte les règles : statuts, seuils et fin de partie. Une partie y est un terme immuable, et chaque action en renvoie une nouvelle. Le terminal et l'API partagent ce module ; `games.pl` n'ajoutera que le stockage, les verrous et l'expiration.
+`rules.pl` porte les règles : statuts, seuils et fin de partie. Une partie y est un terme immuable, et chaque action en renvoie une nouvelle. Le terminal et l'API partagent ce module ; `games.pl` n'ajoute que le stockage, la concurrence et l'expiration.
 
 ## Cycle d'une partie
 
@@ -89,7 +89,7 @@ Toutes les routes sont préfixées par `/api/v1`. Chaque réponse de jeu renvoie
 
 ## Concurrence et durée de vie
 
-- Le serveur HTTP de SWI-Prolog est multi-thread. Chaque lecture-modification d'une partie se fait sous un verrou propre à cette partie (`with_mutex/2`).
+- Le serveur HTTP de SWI-Prolog est multi-thread. Chaque partie stockée porte un numéro de version. `games.pl` calcule le coup hors verrou, puis ne publie le résultat que si la version n'a pas changé. Le verrou global (`with_mutex/2`) ne protège que ces accès très courts. Sur deux requêtes simultanées, l'une réussit et l'autre reçoit `409`.
 - Le client renvoie l'identifiant de la question à laquelle il répond. S'il ne correspond pas à la question courante, le serveur répond `409` : un double-clic ne compte pas deux fois.
 - Les parties vivent en mémoire et expirent après 30 minutes d'inactivité. Un redémarrage du serveur les perd, ce qui est accepté en V1.
 
@@ -98,11 +98,12 @@ Toutes les routes sont préfixées par `/api/v1`. Chaque réponse de jeu renvoie
 Le serveur n'a pas d'authentification et écoute par défaut sur `localhost`. Il ne doit pas être exposé sur Internet en l'état.
 
 - Aucun texte reçu n'est interprété comme un terme Prolog : pas de `read_term/2`, `term_to_atom/2` ni `assertz/1` sur une entrée brute.
-- Les identifiants reçus sont comparés aux identifiants connus **sans créer d'atome** à partir d'une valeur inconnue.
+- Les valeurs du corps restent des chaînes, comparées aux valeurs attendues. Seuls l'identifiant de partie de l'URL et les clés JSON deviennent des atomes, créés par les bibliothèques HTTP et récupérés par le ramasse-miettes.
+- L'identifiant de partie est un UUID aléatoire : on ne peut pas deviner celui d'un autre joueur.
 - Les textes libres restent des chaînes, avec une longueur maximale fixée par le contrat.
-- La taille des requêtes et le nombre de parties simultanées sont plafonnés.
+- Le corps d'une requête est limité à 4 Kio et le serveur à 1 000 parties simultanées.
 - La modération passe par la ligne de commande : aucune route d'administration n'est exposée.
-- CORS n'autorise que les origines configurées. Il concerne le client web et un éventuel export Unity WebGL, pas un exécutable Unity natif.
+- CORS n'autorise que les origines listées dans `KEYSHANATOR_ORIGINS`, `http://localhost:5173` par défaut. Il concerne le client web et un éventuel export Unity WebGL, pas un exécutable Unity natif.
 
 ## Points d'attention par client
 

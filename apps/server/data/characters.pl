@@ -20,3 +20,6 @@ character(lionel_messi, "Lionel Messi").
 character(michael_jackson, "Michael Jackson").
 character(beyonce, "Beyoncé").
 character(serena_williams, "Serena Williams").
+character(luke_skywalker, "Luke Skywalker").
+character(sauron, "Sauron").
+character(gandalf, "Gandalf").
