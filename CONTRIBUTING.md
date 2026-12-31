@@ -28,6 +28,8 @@ Portées : `engine`, `api`, `data`, `web`, `unity`, `contract`.
 
 ## Avant de demander une revue
 
-- Les tests passent : `swipl apps/server/tests/run.pl`.
+- Les tests du serveur passent : `swipl apps/server/tests/run.pl`.
+- Dans `apps/web`, `pnpm lint`, `pnpm typecheck` et `pnpm test` passent.
+- Après un changement du contrat, `pnpm api:types` a régénéré les types. Après un changement de la mascotte, `pnpm mascot` a régénéré le `.riv`.
 - La documentation touchée par le changement est à jour.
 - Aucun secret ni fichier généré n'est inclus.

@@ -49,6 +49,14 @@ En théorie, distinguer 100 personnages demande au moins 7 questions oui/non par
 - Pas de question valable pour un seul personnage, sauf pour départager deux personnages proches.
 - Personnes réelles : personnalités publiques uniquement, avec des faits publics et neutres. Pas de santé, de religion, d'orientation sexuelle, d'opinion politique ni de rumeur.
 
+## Ajouter un personnage
+
+1. L'ajouter dans `characters.pl` et renseigner ses traits dans `traits.pl`.
+2. Trouver une image sous licence libre, par exemple sur Wikimedia Commons, la recadrer en 480 × 600 et la placer dans `apps/web/public/characters/`.
+3. L'ajouter dans `apps/web/src/data/characters.json`, dans le même ordre, avec l'auteur, la licence et la source.
+
+Un test du client web échoue si les deux listes diffèrent ou s'il manque une image ou un crédit. Ne pas utiliser d'image officielle de jeu, de film ou d'anime : le dépôt est public.
+
 ## Contrôles automatiques
 
 Au démarrage et dans les tests, `knowledge.pl` vérifie :

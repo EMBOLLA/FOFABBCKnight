@@ -1,0 +1,255 @@
+[
+  {
+    "id": "mario",
+    "name": "Mario",
+    "image": "/characters/mario.webp",
+    "credit": {
+      "author": "Bill Ward from El Cerrito, CA, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bricks_Cascade_MOCs_0006_(49608099096).jpg"
+    }
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "image": "/characters/link.webp",
+    "credit": {
+      "author": "Matias Tukiainen from Espoo, Finland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20140118174133IMG_5689_-_Desucon_Frostbite_2014_-_matiast1.jpg"
+    }
+  },
+  {
+    "id": "lara_croft",
+    "name": "Lara Croft",
+    "image": "/characters/lara_croft.webp",
+    "credit": {
+      "author": "Chongkian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Lara_Croft_at_Sutera_Cosplay_Fest_2021.jpg"
+    }
+  },
+  {
+    "id": "sonic",
+    "name": "Sonic",
+    "image": "/characters/sonic.webp",
+    "credit": {
+      "author": "GabboT",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:WW_Chicago_2011_-_Sonic_the_Hedgehog_(8168360292).jpg"
+    }
+  },
+  {
+    "id": "pikachu",
+    "name": "Pikachu",
+    "image": "/characters/pikachu.webp",
+    "credit": {
+      "author": "Walter Baxter",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Pok%C3%A9mon_figure_outside_the_Geek_Retreat_in_Galashiels_-_geograph.org.uk_-_7138893.jpg"
+    }
+  },
+  {
+    "id": "goku",
+    "name": "Son Goku",
+    "image": "/characters/goku.webp",
+    "credit": {
+      "author": "Super Festivals",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Animate!_Miami_2014_-_Goku_cosplay_03.jpg"
+    }
+  },
+  {
+    "id": "naruto",
+    "name": "Naruto Uzumaki",
+    "image": "/characters/naruto.webp",
+    "credit": {
+      "author": "八木清介",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cosplayer_of_Naruto_Uzumaki_from_Naruto_20150628a.jpg"
+    }
+  },
+  {
+    "id": "dark_vador",
+    "name": "Dark Vador",
+    "image": "/characters/dark_vador.webp",
+    "credit": {
+      "author": "Rjcastillo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Darth_Vader,_Comic_Con_2026_Chile.jpg"
+    }
+  },
+  {
+    "id": "harry_potter",
+    "name": "Harry Potter",
+    "image": "/characters/harry_potter.webp",
+    "credit": {
+      "author": "فاطمة الزهراء",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_potter_2024.jpg"
+    }
+  },
+  {
+    "id": "elsa",
+    "name": "Elsa (La Reine des neiges)",
+    "image": "/characters/elsa.webp",
+    "credit": {
+      "author": "MaddyInDisneyland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ElsaAnnaFrozen.jpg"
+    }
+  },
+  {
+    "id": "napoleon",
+    "name": "Napoléon Bonaparte",
+    "image": "/characters/napoleon.webp",
+    "credit": {
+      "author": "Jacques-Louis David",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+    }
+  },
+  {
+    "id": "jeanne_d_arc",
+    "name": "Jeanne d'Arc",
+    "image": "/characters/jeanne_d_arc.webp",
+    "credit": {
+      "author": "Auteur inconnu",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Joan_of_Arc_miniature_graded.jpg"
+    }
+  },
+  {
+    "id": "cleopatre",
+    "name": "Cléopâtre",
+    "image": "/characters/cleopatre.webp",
+    "credit": {
+      "author": "Louis le Grand",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg"
+    }
+  },
+  {
+    "id": "jules_cesar",
+    "name": "Jules César",
+    "image": "/characters/jules_cesar.webp",
+    "credit": {
+      "author": "Ángel M. Felicísimo from Mérida, España",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg"
+    }
+  },
+  {
+    "id": "albert_einstein",
+    "name": "Albert Einstein",
+    "image": "/characters/albert_einstein.webp",
+    "credit": {
+      "author": "Oren Jack Turner",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg"
+    }
+  },
+  {
+    "id": "zinedine_zidane",
+    "name": "Zinédine Zidane",
+    "image": "/characters/zinedine_zidane.webp",
+    "credit": {
+      "author": "Hadi Abyar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg"
+    }
+  },
+  {
+    "id": "lionel_messi",
+    "name": "Lionel Messi",
+    "image": "/characters/lionel_messi.webp",
+    "credit": {
+      "author": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+    }
+  },
+  {
+    "id": "michael_jackson",
+    "name": "Michael Jackson",
+    "image": "/characters/michael_jackson.webp",
+    "credit": {
+      "author": "Matthew Rolston; Distributed by Epic Records",
+      "license": "domaine public",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg"
+    }
+  },
+  {
+    "id": "beyonce",
+    "name": "Beyoncé",
+    "image": "/characters/beyonce.webp",
+    "credit": {
+      "author": "Raph_PH",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg"
+    }
+  },
+  {
+    "id": "serena_williams",
+    "name": "Serena Williams",
+    "image": "/characters/serena_williams.webp",
+    "credit": {
+      "author": "AndrewHenkelman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png"
+    }
+  },
+  {
+    "id": "luke_skywalker",
+    "name": "Luke Skywalker",
+    "image": "/characters/luke_skywalker.webp",
+    "credit": {
+      "author": "Tehsigo Eternamente (J Mondragon) from USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LBCC_2014_-_Luke_Skywalker_(15485560927).jpg"
+    }
+  },
+  {
+    "id": "sauron",
+    "name": "Sauron",
+    "image": "/characters/sauron.webp",
+    "credit": {
+      "author": "Katie Tegtmeyer",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_Lord_Sauron.jpg"
+    }
+  },
+  {
+    "id": "gandalf",
+    "name": "Gandalf",
+    "image": "/characters/gandalf.webp",
+    "credit": {
+      "author": "Michael Neel from Knoxville, TN, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gandalf.jpg"
+    }
+  }
+]

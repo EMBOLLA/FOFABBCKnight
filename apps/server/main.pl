@@ -5,7 +5,7 @@ Usage : swipl apps/server/main.pl
 Variables d'environnement :
   - KEYSHANATOR_PORT : port, 8080 par défaut
   - KEYSHANATOR_ORIGINS : origines web autorisées, séparées par des virgules,
-    http://localhost:5173 par défaut
+    http://localhost:3000 par défaut
 */
 
 :- use_module(library(settings)).

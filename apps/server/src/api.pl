@@ -18,7 +18,7 @@ des chaînes et sont comparées aux valeurs attendues.
 :- use_module(knowledge).
 :- use_module(rules).
 
-:- setting(allowed_origins, list(atom), ['http://localhost:5173'],
+:- setting(allowed_origins, list(atom), ['http://localhost:3000'],
            'Origines web autorisées par CORS').
 
 :- meta_predicate respond(+, +, 1).

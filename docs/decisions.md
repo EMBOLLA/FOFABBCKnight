@@ -63,3 +63,31 @@ Chaque entrée donne le choix, sa raison et ce qu'il coûte. Pour revenir sur un
 **Raison.** Le retour est plus rapide sur le web. Mener les deux de front ferait payer deux fois chaque correction du contrat.
 
 **Coût.** Le client Unity démarre plus tard. Son décor et ses animations peuvent avancer avec des réponses simulées.
+
+## 8. Next.js pour le client web
+
+**Choix.** Next.js, Tailwind et shadcn/ui.
+
+**Raison.** Stack habituelle de l'équipe, optimisation des images intégrée.
+
+**Écarté.** Vite, plus léger et suffisant pour un jeu sans rendu serveur ni référencement.
+
+**Coût.** Un framework plus lourd, dont on n'utilise que la partie client.
+
+## 9. Mascotte Rive générée par script
+
+**Choix.** `apps/web/scripts/mascot` dessine et anime Keysha en JavaScript, puis écrit le fichier `.riv`.
+
+**Raison.** La mascotte se relit et se modifie dans Git, sans compte ni éditeur Rive. Le même fichier servira au client Unity, qui a un lecteur Rive officiel.
+
+**Écarté.** L'éditeur Rive, plus confortable pour un graphiste. Un fichier `.riv` ne s'y rouvre pas : y passer demanderait de redessiner la mascotte.
+
+**Coût.** Le format binaire est écrit à la main. Les entrées de machine à états sont dépréciées par Rive au profit du data binding : les versions sont figées, et une montée de version majeure demandera une migration.
+
+## 10. Portraits sous licence libre
+
+**Choix.** Images de Wikimedia Commons, avec auteur et licence affichés dans le jeu.
+
+**Raison.** Le dépôt est public : y publier des visuels officiels serait une contrefaçon.
+
+**Coût.** Les personnages de fiction sont représentés par des cosplays, statues ou dessins de fans. Leur licence couvre la photo, pas les droits sur le personnage : à revoir avant tout usage commercial.
