@@ -4,13 +4,13 @@ Jeu de devinettes inspiré d'Akinator : le joueur pense à un personnage, réel 
 
 Le moteur est écrit en **SWI-Prolog** et expose une API HTTP/JSON. Tout client capable d'envoyer une requête HTTP peut s'y brancher : web, Unity, et plus tard Unreal.
 
-> **État :** jalon 2 terminé. Le jeu se joue dans le terminal ou par l'API HTTP, avec 23 personnages. Les clients et les propositions de joueurs restent à écrire.
+> **État :** jalon 3 terminé. Le jeu se joue dans le navigateur, dans le terminal ou par l'API, avec 23 personnages. Le client Unity et les propositions de joueurs restent à écrire.
 
 ## Vue d'ensemble
 
 ```mermaid
 flowchart LR
-    Web["Web<br/>React + TypeScript"] -->|HTTP/JSON| API
+    Web["Web<br/>Next.js + TypeScript"] -->|HTTP/JSON| API
     Unity["Unity<br/>C#"] -->|HTTP/JSON| API
     Unreal["Unreal<br/>après la V1"] -.->|HTTP/JSON| API
     subgraph Prolog["Serveur SWI-Prolog"]
@@ -68,6 +68,13 @@ Lancer le serveur, sur le port 8080 ou celui de `KEYSHANATOR_PORT` :
 swipl apps/server/main.pl
 ```
 
+Lancer le client web, dans un second terminal, puis ouvrir http://localhost:3000 :
+
+```shell
+pnpm --dir apps/web install
+pnpm --dir apps/web dev
+```
+
 Jouer un premier coup par l'API :
 
 ```shell
@@ -82,4 +89,4 @@ swipl apps/server/tests/run.pl
 
 ## Licence
 
-Voir [LICENSE](LICENSE).
+Le code suit la [LICENSE](LICENSE). Les portraits de `apps/web/public/characters` n'en font pas partie : chacun garde sa licence Wikimedia Commons, indiquée dans [characters.json](apps/web/src/data/characters.json) et affichée dans le jeu.

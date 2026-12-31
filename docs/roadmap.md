@@ -1,6 +1,6 @@
 # Feuille de route
 
-Chaque jalon se termine par quelque chose de démontrable. Les jalons 0 à 2 sont terminés ; le suivant est le jalon 3.
+Chaque jalon se termine par quelque chose de démontrable. Les jalons 0 à 3 sont terminés ; le suivant est le jalon 4.
 
 | Jalon | Contenu | Terminé quand |
 |---|---|---|

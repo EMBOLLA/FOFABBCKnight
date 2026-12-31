@@ -25,7 +25,13 @@ apps/
       traits.pl
     tests/             Tests plunit
     var/               Propositions reçues, ignoré par Git
-  web/                 React + TypeScript
+  web/
+    src/lib/api/       Types générés du contrat et appels HTTP
+    src/lib/game/      État de la partie et répliques de Keysha
+    src/components/    Écrans du jeu et composants shadcn/ui
+    src/data/          Portraits et crédits des personnages
+    scripts/mascot/    Dessin et animation de la mascotte
+    public/            Portraits et fichier Rive
   unity/               Projet Unity
 contracts/
   openapi.yaml         Contrat commun aux clients
@@ -103,11 +109,13 @@ Le serveur n'a pas d'authentification et écoute par défaut sur `localhost`. Il
 - Les textes libres restent des chaînes, avec une longueur maximale fixée par le contrat.
 - Le corps d'une requête est limité à 4 Kio et le serveur à 1 000 parties simultanées.
 - La modération passe par la ligne de commande : aucune route d'administration n'est exposée.
-- CORS n'autorise que les origines listées dans `KEYSHANATOR_ORIGINS`, `http://localhost:5173` par défaut. Il concerne le client web et un éventuel export Unity WebGL, pas un exécutable Unity natif.
+- CORS n'autorise que les origines listées dans `KEYSHANATOR_ORIGINS`, `http://localhost:3000` par défaut. Il concerne le client web et un éventuel export Unity WebGL, pas un exécutable Unity natif.
 
 ## Points d'attention par client
 
-**Web.** Les types TypeScript sont générés depuis `openapi.yaml`, jamais recopiés à la main. L'état est modélisé en union discriminée sur `status`.
+**Web.** Les types TypeScript sont générés depuis `openapi.yaml`, jamais recopiés à la main. L'état est modélisé en union discriminée sur `status`. L'adresse de l'API se règle avec `NEXT_PUBLIC_API_URL`.
+
+Keysha, la mascotte, est un fichier Rive piloté par deux entrées : `mood` (attente, réflexion, proposition, victoire, défaite) et `talking`. `speech.ts` déduit son humeur et sa réplique de l'état de la partie. Le moteur Rive est servi localement, sans CDN, pour que la démo marche hors ligne.
 
 **Unity.** Utiliser `UnityWebRequest` et Newtonsoft Json (`com.unity.nuget.newtonsoft-json`) : `JsonUtility` gère mal les champs `null` présents dans le contrat. L'URL du serveur est configurable, pas codée en dur.
 

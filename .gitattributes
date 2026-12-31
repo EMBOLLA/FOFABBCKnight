@@ -30,3 +30,7 @@ apps/unity/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 apps/unity/**/*.ttf filter=lfs diff=lfs merge=lfs -text
 apps/unity/**/*.otf filter=lfs diff=lfs merge=lfs -text
 apps/unity/**/*.dll filter=lfs diff=lfs merge=lfs -text
+
+# Mascotte Rive et portraits du client web
+*.riv binary
+*.webp binary

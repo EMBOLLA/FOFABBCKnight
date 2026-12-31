@@ -180,8 +180,8 @@ test(errors_match_contract) :-
     get('games/absente', 404, Body),
     conforms(Schemas, Schemas.'Error', Body).
 
-test(known_origin, Status-Allowed == 204-'http://localhost:5173') :-
-    preflight('http://localhost:5173', Status, Allowed).
+test(known_origin, Status-Allowed == 204-'http://localhost:3000') :-
+    preflight('http://localhost:3000', Status, Allowed).
 
 test(unknown_origin, Allowed == '') :-
     preflight('http://exemple.test', _, Allowed).
